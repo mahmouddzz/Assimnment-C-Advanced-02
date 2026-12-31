@@ -50,34 +50,56 @@
 
             #region Output
             // Print Electronics
-            Console.WriteLine("----Electronics-----");
-            foreach (var product in electronics)
-            {
-                Console.WriteLine($"{product.Name} - ${product.Price} - Stock :{product.Stock} ");
-            }
+            //Console.WriteLine("----Electronics-----");
+            //foreach (var product in electronics)
+            //{
+            //    Console.WriteLine($"{product.Name} - ${product.Price} - Stock :{product.Stock} ");
+            //}
 
-            // Print Cheap Products
-            Console.WriteLine("\n ------under $50:");
-            foreach (var product in cheapProducts)
-            {
-                Console.WriteLine($"{product.Name} - ${product.Price}- Stock :{product.Stock}");
-            }
+            //// Print Cheap Products
+            //Console.WriteLine("\n ------under $50:");
+            //foreach (var product in cheapProducts)
+            //{
+            //    Console.WriteLine($"{product.Name} - ${product.Price}- Stock :{product.Stock}");
+            //}
 
-            // Print Available Products
-            Console.WriteLine("\nProducts In Stock:");
-            foreach (var product in availableProducts)
-            {
-                Console.WriteLine($"{product.Name}-${product.Price} - Stock: {product.Stock}");
-            }
+            //// Print Available Products
+            //Console.WriteLine("\nProducts In Stock:");
+            //foreach (var product in availableProducts)
+            //{
+            //    Console.WriteLine($"{product.Name}-${product.Price} - Stock: {product.Stock}");
+            //}
 
-            // Print Clothing Under $100
-            Console.WriteLine("\nClothing Products Under $100:");
-            foreach (var product in clothingProducts)
-            {
-                Console.WriteLine($"{product.Name} - ${product.Price}- Stock :{product.Stock}");
-            }
+            //// Print Clothing Under $100
+            //Console.WriteLine("\nClothing Products Under $100:");
+            //foreach (var product in clothingProducts)
+            //{
+            //    Console.WriteLine($"{product.Name} - ${product.Price}- Stock :{product.Stock}");
+            //}
             #endregion
 
+            #region  Scenario 1 , 2 
+
+            Console.WriteLine("========== SHORT REPORT ==========");
+
+
+            PrintReport(catalog, p =>
+            {
+                Console.WriteLine($"{p.Name} - ${p.Price}");
+            });
+
+
+
+            Console.WriteLine("\n========== DETAILED REPORT ==========");
+
+
+            PrintReport(catalog, p =>
+            {
+                Console.WriteLine($"[{p.Category}] {p.Name} | Price: ${p.Price} | Stock: {p.Stock}");
+            });
+            #endregion
+
+           
 
 
 
@@ -103,7 +125,19 @@
         }
 
         #endregion
-            
+
+        #region print repoter
+
+        public static void PrintReport(List<Product> products, Action<Product> action)
+        {
+            foreach (Product product in products)
+            {
+                action(product);
+            }
+        }
+
+        #endregion
+
 
     }
 }
