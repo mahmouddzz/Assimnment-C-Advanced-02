@@ -80,26 +80,56 @@
 
             #region  Scenario 1 , 2 
 
-            Console.WriteLine("========== SHORT REPORT ==========");
+            //Console.WriteLine("========== SHORT REPORT ==========");
 
 
-            PrintReport(catalog, p =>
-            {
-                Console.WriteLine($"{p.Name} - ${p.Price}");
-            });
+            //PrintReport(catalog, p =>
+            //{
+            //    Console.WriteLine($"{p.Name} - ${p.Price}");
+            //});
 
 
 
-            Console.WriteLine("\n========== DETAILED REPORT ==========");
+            //Console.WriteLine("\n========== DETAILED REPORT ==========");
 
 
-            PrintReport(catalog, p =>
-            {
-                Console.WriteLine($"[{p.Category}] {p.Name} | Price: ${p.Price} | Stock: {p.Stock}");
-            });
+            //PrintReport(catalog, p =>
+            //{
+            //    Console.WriteLine($"[{p.Category}] {p.Name} | Price: ${p.Price} | Stock: {p.Stock}");
+            //});
             #endregion
 
-           
+            #region Scenario 3 , 4
+
+            // Scenario 3: 
+            List<string> summaryList = TransformProducts(
+                catalog,
+                p => $"{p.Name} (${p.Price})"
+            );
+
+            Console.WriteLine("\n========== SUMMARY LIST ==========");
+
+            foreach (string item in summaryList)
+            {
+                Console.WriteLine(item);
+            }
+
+
+            // Scenario 4: 
+            List<string> priceLabels = TransformProducts(
+                catalog,
+                p => p.Price > 100 ? "Expensive!" : "Affordable"
+            );
+
+            Console.WriteLine("\n========== PRICE LABEL ==========");
+
+            for (int i = 0; i < catalog.Count; i++)
+            {
+                Console.WriteLine($"{catalog[i].Name}: {priceLabels[i]}");
+            }
+            #endregion
+
+
 
 
 
@@ -136,6 +166,23 @@
             }
         }
 
+        #endregion
+
+        #region Transform Products
+
+        public static List<string> TransformProducts(
+             List<Product> products,
+             Func<Product, string> transform)
+        {
+            List<string> result = new List<string>();
+
+            foreach (Product product in products)
+            {
+                result.Add(transform(product));
+            }
+
+            return result;
+        }
         #endregion
 
 
