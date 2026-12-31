@@ -101,33 +101,52 @@
 
             #region Scenario 3 , 4
 
-            // Scenario 3: 
-            List<string> summaryList = TransformProducts(
-                catalog,
-                p => $"{p.Name} (${p.Price})"
-            );
+            //// Scenario 3: 
+            //List<string> summaryList = TransformProducts(
+            //    catalog,
+            //    p => $"{p.Name} (${p.Price})"
+            //);
 
-            Console.WriteLine("\n========== SUMMARY LIST ==========");
+            //Console.WriteLine("\n========== SUMMARY LIST ==========");
 
-            foreach (string item in summaryList)
-            {
-                Console.WriteLine(item);
-            }
+            //foreach (string item in summaryList)
+            //{
+            //    Console.WriteLine(item);
+            //}
 
 
-            // Scenario 4: 
-            List<string> priceLabels = TransformProducts(
-                catalog,
-                p => p.Price > 100 ? "Expensive!" : "Affordable"
-            );
+            //// Scenario 4: 
+            //List<string> priceLabels = TransformProducts(
+            //    catalog,
+            //    p => p.Price > 100 ? "Expensive!" : "Affordable"
+            //);
 
-            Console.WriteLine("\n========== PRICE LABEL ==========");
+            //Console.WriteLine("\n========== PRICE LABEL ==========");
 
-            for (int i = 0; i < catalog.Count; i++)
-            {
-                Console.WriteLine($"{catalog[i].Name}: {priceLabels[i]}");
-            }
+            //for (int i = 0; i < catalog.Count; i++)
+            //{
+            //    Console.WriteLine($"{catalog[i].Name}: {priceLabels[i]}");
+            //}
             #endregion
+
+            #region Scenario 5
+
+            // Scenario 5 
+            List<Product> lowStockProducts = FilterProducts(
+                catalog,
+                p => p.Stock < 20
+            );
+
+            Console.WriteLine("\n========== LOW STOCK ALERT ==========");
+
+            foreach (Product product in lowStockProducts)
+            {
+                Console.WriteLine($"[LOW STOCK] {product.Name}: only {product.Stock} left!");
+            }
+
+            #endregion
+
+
 
 
 
@@ -183,6 +202,25 @@
 
             return result;
         }
+        #endregion
+
+        #region FilterProducts
+
+        public static List<Product> FilterProducts(List<Product> products, Predicate<Product> condition)
+        {
+            List<Product> result = new List<Product>();
+
+            foreach (Product product in products)
+            {
+                if (condition(product))
+                {
+                    result.Add(product);
+                }
+            }
+
+            return result;
+        }
+
         #endregion
 
 
